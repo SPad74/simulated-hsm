@@ -1,0 +1,26 @@
+services:
+  tsa:
+    build:
+      context: ./tsa
+      dockerfile: Dockerfile
+    container_name: sri-tsa
+    ports:
+      - "3161:3161"
+    volumes:
+      # Persiste claves entre reinicios — setup.sh es idempotente
+      - tsa-keys:/tsa/keys
+    environment:
+      TSA_KEYS_DIR: /tsa/keys
+      PORT: 3161
+    healthcheck:
+      test: ["CMD", "python", "-c",
+        "import urllib.request; urllib.request.urlopen('http://localhost:3161/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  tsa-keys:
+    driver: local

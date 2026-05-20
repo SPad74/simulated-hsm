@@ -1,0 +1,24 @@
+# Docker
+.env
+
+# Claves generadas (nunca al repo)
+tsa/keys/
+*.key
+*.crt
+*.pem
+*.csr
+*.srl
+*.serial
+*.tsq
+*.tsr
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
